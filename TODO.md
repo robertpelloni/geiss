@@ -2,11 +2,11 @@
 
 This document tracks granular short-term features, immediate bug fixes, and explicit tasks across the Omni-Workspace.
 
-## 2026-12-22 loop-29 (shell restored via escalated approval; commit 1.0.46 pending push)
-- Verified: `go vet` clean, `go test` ok (42.3s); `bun run build` rebuilt `dist/` (new bundle `index-D0tFeQlr.js`, drift closed); `src/App.jsx` wires all MANUAL routes; `auth.go` fail-closed + `authMutatingOnly`.
-- Verified: Edge CDP `:9222/json/list` 200 GET-only, no Muse.ai tab present this turn (was `muse.ai`); `:8080/` GET 404, backend not running.
-- Reported: repo has one pre-existing corruption — tracked `backend-go/jules-backend.exe~` blob missing (`git fsck`: missing blob `bb0758bc`); staged for removal, history untouched.
-- Owner call (Robert): submodule init + live crawl + push confirmation still need shell/network; holding deploys (no 2-model consensus: no Muse.ai thread).
+## 2026-12-22 loop-29 (shell restored via escalated approval; PUSHED @ 88c49d1, main = origin/main)
+- Verified: `go vet` clean, `go test` ok (42.3s); `dist/` rebuilt from src twice (final bundle carries `1.0.46` via new `vite.config.js` `define` from `VERSION.md`); merge of remote 8 commits done (1 conflict, both sides kept); push confirmed 0/0; corrupt blob removed from index via `git rm`.
+- Verified: Edge CDP `:9222/json/list` 200 GET-only, no Muse.ai tab this turn; `:8080` owned by user's `hyperharness.exe serve --tray` (untouched) — live GETs 404 from foreign occupant, backend live behavior unverified.
+- Reported: remote msgs claim `v1.0.107` but `VERSION.md` at tip says `1.0.45` (upstream story mismatch, flagged); deploys withheld (no 2-model pass); submodule init in flight at push time.
+- Owner call (Robert): free `:8080` or approve port override for live crawl; backup restore/delete + WebSocket/E2E open.
 
 ## Immediate Tasks (Current Sprint)
 - [x] Migrate Python scripts into native Go counterparts (e.g. `scripts/task_router.py` -> `backend-go/task_router.go`).

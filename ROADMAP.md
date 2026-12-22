@@ -2,8 +2,8 @@
 
 This document outlines the major, long-term structural milestones and foundational plans for the Omni-Workspace ecosystem.
 
-## 2026-12-22 loop-29 status (shell restored via escalated approval)
-1.0.46 realized: honesty copy + `dist/` rebuilt from src (drift closed), `go vet`/`go test` pass. Still open: Phase 5 items above, WebSocket queue telemetry + Playwright/Cypress E2E (TODO backlog), backup restore/delete owner decision, submodule Dirty-flag resolution. Blocked: live crawl (backend down), multi-model consensus (no Muse.ai tab), push (pending this turn).
+## 2026-12-22 loop-29 status (PUSHED @ 88c49d1, main = origin/main)
+1.0.46 landed: honesty copy + `APP_VERSION` define wired from `VERSION.md` + `dist/` rebuilt (drift closed), `go vet`/`go test` pass, remote 8 commits merged. Still open: Phase 5 items above, WebSocket queue telemetry + Playwright/Cypress E2E (TODO backlog), backup restore/delete owner decision. Blocked: live crawl (`:8080` owned by hyperharness), multi-model consensus (no Muse.ai tab). Submodule init in flight at push time.
 
 ## Phase 1: Foundation & Autonomy
 - [x] Establish core global documentation (`VISION`, `MEMORY`, `ROADMAP`, `CHANGELOG`).
