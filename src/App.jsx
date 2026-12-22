@@ -1,5 +1,8 @@
 import { useEffect, useState } from 'react'
 
+// Build-time version injected from root VERSION.md via vite.config.js `define`.
+const APP_VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : 'dev'
+
 function App() {
   // Core System Telemetry States
   const [submodules, setSubmodules] = useState([])
@@ -307,7 +310,7 @@ function App() {
             <h1 className="text-xl font-extrabold tracking-tight text-white flex items-center gap-2" title="Unified Autonomous Management Hub for Jules Autopilot and the Omni-Workspace">
               Jules Autopilot
               <span className="text-xs px-2 py-0.5 font-mono uppercase bg-blue-900/60 text-blue-300 border border-blue-700/50 rounded-full" title="Global architecture: Native Go Backend + Pure React 19 SPA">
-                Go-First v1.0.45
+                {`Go-First v${APP_VERSION}`}
               </span>
             </h1>
             <p className="text-xs text-slate-400">Autonomous Orchestration • Extreme Telemetry • Omnipresent Tray</p>
@@ -366,8 +369,7 @@ function App() {
       <main className="flex-1 p-6 space-y-8 max-w-7xl mx-auto w-full">
 
         {/* SECTION 1: HIGHEST-VALUE ORCHESTRATION & AUTONOMY (Always visible or in Orchestration tab) */}
-        {true && (
-          <section className="space-y-4">
+        <section className="space-y-4">
             <div className="flex items-center justify-between">
               <div>
                 <h2 className="text-xl font-bold text-white flex items-center gap-2">
@@ -461,6 +463,7 @@ function App() {
                       type="submit"
                       disabled={routingLoading}
                       className="w-full bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white font-semibold py-1.5 rounded-lg text-xs transition-colors shadow"
+                      title="Routes the task description to the best model; disabled while analyzing"
                     >
                       {routingLoading ? "Analyzing Task Complexity..." : "Route Task to Model"}
                     </button>
@@ -480,12 +483,10 @@ function App() {
                 )}
               </div>
             </div>
-          </section>
-        )}
+        </section>
 
         {/* SECTION 2: ECOSYSTEM MONITOR & SUBMODULE MANAGEMENT */}
-        {true && (
-          <section className="space-y-4">
+        <section className="space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
                 <h2 className="text-xl font-bold text-white flex items-center gap-2">
@@ -533,7 +534,7 @@ function App() {
               <div className="lg:col-span-2 bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-lg">
                 <div className="flex items-center justify-between mb-4">
                   <h3 className="text-base font-semibold text-slate-200">Active Submodules ({submodules.length})</h3>
-                  <button onClick={fetchSubmodules} className="text-xs text-blue-400 hover:underline">Refresh</button>
+                  <button onClick={fetchSubmodules} className="text-xs text-blue-400 hover:underline" title="Reloads submodule status from the backend">Refresh</button>
                 </div>
 
                 <div className="overflow-x-auto max-h-72 overflow-y-auto border border-slate-800 rounded-xl">
@@ -769,6 +770,7 @@ function App() {
                         type="submit"
                         disabled={refactorLoading}
                         className="bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white font-semibold px-3 py-1.5 rounded-lg text-xs transition-colors shadow"
+                        title="Runs global refactor; Dry Run previews only, disabled while scanning"
                       >
                         {refactorLoading ? "Scanning..." : "Execute"}
                       </button>
@@ -786,12 +788,10 @@ function App() {
                 )}
               </div>
             </div>
-          </section>
-        )}
+        </section>
 
         {/* SECTION 3: TELEMETRY & SYSTEM OBSERVABILITY */}
-        {true && (
-          <section className="space-y-4">
+        <section className="space-y-4">
             <div className="flex items-center justify-between">
               <div>
                 <h2 className="text-xl font-bold text-white flex items-center gap-2">
@@ -819,6 +819,7 @@ function App() {
                 <button
                   onClick={fetchLogs}
                   className="bg-purple-600/20 hover:bg-purple-600 text-purple-300 hover:text-white border border-purple-500/30 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors"
+                  title="Reloads recent commit history from the backend"
                 >
                   Refresh Logs
                 </button>
@@ -850,7 +851,7 @@ function App() {
 
                   <div className="space-y-2 max-h-56 overflow-y-auto pr-1">
                     {queue.length === 0 ? (
-                      <p className="text-xs text-slate-500 italic py-4 text-center">No active tasks in the persistent queue.</p>
+                      <p className="text-xs text-slate-500 italic py-4 text-center">No active tasks in the in-memory queue.</p>
                     ) : (
                       queue.map((task, idx) => (
                         <div key={idx} className="p-2.5 bg-slate-950 border border-slate-800 rounded-xl flex items-center justify-between text-xs hover:border-slate-700 transition-colors">
@@ -886,8 +887,7 @@ function App() {
                 </div>
               </div>
             </div>
-          </section>
-        )}
+        </section>
 
       </main>
 
