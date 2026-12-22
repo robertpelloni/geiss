@@ -23,7 +23,8 @@ type BackupResponse struct {
 	Backups []BackupInfo `json:"backups"`
 }
 
-// createDatabaseBackup safely snapshots jules.db to the backups/ folder with a timestamped filename.
+// createDatabaseBackup is legacy-only: it snapshots a jules.db file when one exists.
+// The backend no longer uses a database, so the live path is createStateSnapshot below.
 func createDatabaseBackup(dbFile, backupDir string) (*BackupInfo, error) {
 	if err := os.MkdirAll(backupDir, 0755); err != nil {
 		return nil, fmt.Errorf("failed to create backup dir: %w", err)

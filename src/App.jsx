@@ -307,7 +307,7 @@ function App() {
             <h1 className="text-xl font-extrabold tracking-tight text-white flex items-center gap-2" title="Unified Autonomous Management Hub for Jules Autopilot and the Omni-Workspace">
               Jules Autopilot
               <span className="text-xs px-2 py-0.5 font-mono uppercase bg-blue-900/60 text-blue-300 border border-blue-700/50 rounded-full" title="Global architecture: Native Go Backend + Pure React 19 SPA">
-                Go-First v1.0.45
+                Go-First v1.0.46
               </span>
             </h1>
             <p className="text-xs text-slate-400">Autonomous Orchestration • Extreme Telemetry • Omnipresent Tray</p>
@@ -424,7 +424,7 @@ function App() {
                   <button
                     onClick={handleTriggerAutoFix}
                     className="bg-amber-600 hover:bg-amber-500 text-slate-950 font-bold px-3 py-1.5 rounded-lg text-xs transition-colors shadow"
-                    title="Directly executes CI pipeline auto-fix in backend-go"
+                    title="Requests CI auto-fix (simulation-only, 501, nothing is executed)"
                   >
                     Trigger Auto-Fix
                   </button>
@@ -507,9 +507,9 @@ function App() {
                 <button
                   onClick={handleCheckConflicts}
                   className="bg-slate-800 hover:bg-slate-700 border border-slate-700 px-3 py-1.5 rounded-lg text-slate-200 transition-colors font-medium flex items-center gap-1"
-                  title="Scans for unmerged git conflicts and applies feature-preserving resolution routines."
+                  title="Scans for unmerged git conflicts and reports feature-preserving resolution strategies (read-only, nothing is applied)."
                 >
-                  Resolve Conflicts
+                  Check Conflicts
                 </button>
                 <button
                   onClick={handlePruneSubmodules}
@@ -521,7 +521,7 @@ function App() {
                 <button
                   onClick={handleGenerateDashboard}
                   className="bg-blue-600 hover:bg-blue-500 text-white px-3 py-1.5 rounded-lg font-medium transition-colors shadow"
-                  title="Rebuilds SUBMODULE_DASHBOARD.md across all registered submodules."
+                  title="Rebuilds SUBMODULE_DASHBOARD.md across all registered submodules (POST, requires JULES_API_KEY)."
                 >
                   Regenerate Dashboard
                 </button>
@@ -659,7 +659,7 @@ function App() {
                     onClick={() => handlePipelineAction(false)}
                     disabled={pipelineLoading}
                     className="flex-1 bg-cyan-600 hover:bg-cyan-500 disabled:opacity-50 text-slate-950 font-bold py-2 rounded-lg text-xs transition-colors shadow"
-                    title="Executes build, test, and deploy stages"
+                    title="Executes build/test presence checks; deploy is simulation-only except local dry-run (see card copy)"
                   >
                     Run Pipeline
                   </button>
@@ -679,7 +679,7 @@ function App() {
                   </div>
                 )}
               </div>
-              {/* Card 4: SQLite State Snapshots */}
+              {/* Card 4: State Snapshots (JSON, no database) */}
               <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-lg flex flex-col justify-between hover:border-slate-700 transition-colors">
                 <div>
                   <div className="flex items-center justify-between mb-3">
@@ -818,6 +818,7 @@ function App() {
                 </button>
                 <button
                   onClick={fetchLogs}
+                  title="Reloads recent git commit history (not live application logs)."
                   className="bg-purple-600/20 hover:bg-purple-600 text-purple-300 hover:text-white border border-purple-500/30 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors"
                 >
                   Refresh Logs
@@ -850,7 +851,7 @@ function App() {
 
                   <div className="space-y-2 max-h-56 overflow-y-auto pr-1">
                     {queue.length === 0 ? (
-                      <p className="text-xs text-slate-500 italic py-4 text-center">No active tasks in the persistent queue.</p>
+                      <p className="text-xs text-slate-500 italic py-4 text-center">No active tasks in the in-memory (volatile) queue.</p>
                     ) : (
                       queue.map((task, idx) => (
                         <div key={idx} className="p-2.5 bg-slate-950 border border-slate-800 rounded-xl flex items-center justify-between text-xs hover:border-slate-700 transition-colors">

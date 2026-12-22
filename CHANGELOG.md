@@ -1,3 +1,9 @@
+## [1.0.46] - 2026-12-13, realized 2026-12-22
+### Fixed
+- README now names the active Jules Autopilot Omni-Workspace layer first (backend-go + src/dist, MANUAL.md, VERSION.md, canonical scripts/build.ps1) while preserving the upstream Geiss screensaver section below. Closes doc-gap item in fleet queue; no code or behavior change.
+- 2026-12-22: honesty pass realized — `src/App.jsx` tooltips/labels match backend truth (autofix 501 simulation-only, conflicts read-only scan, pipeline simulation except local dry-run, snapshots JSON no-DB); `backend-go/backup.go` comment marks legacy-only DB path vs live state snapshot.
+- 2026-12-22: `dist/` rebuilt from src via canonical `bun run build` (new bundle `assets/index-D0tFeQlr.js`); src-vs-dist drift closed. `go vet` + `go test` pass.
+
 ## [1.0.40] - 2026-11-08
 ### Added
 - **Automated Database Backups (`jules.db`)**: Added `/api/system/backup` GET and POST endpoints in `backend-go/backup.go` with timestamped snapshots in `backups/`.

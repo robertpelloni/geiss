@@ -1,5 +1,10 @@
 [![Build for Windows using MSVC](https://github.com/geissomatik/geiss/actions/workflows/windows-msvc.yml/badge.svg)](https://github.com/geissomatik/geiss/actions/workflows/windows-msvc.yml)
 
+# Jules Autopilot Omni-Workspace (active layer, v1.0.46)
+
+This directory is two projects in one. The active layer is the Jules Autopilot Omni-Workspace: Go backend in `backend-go/` plus React 19 + Vite + Bun frontend in `src/` built to `dist/`. Start here: `MANUAL.md` (start/stop, auth, card table), `VERSION.md` (source of truth), `HANDOFF.md`, `TODO.md`, `ROADMAP.md`. Canonical build is `scripts/build.ps1`.
+
+Below is the preserved upstream README for the Geiss screensaver remnant (`main.cpp`, CMake + MSVC Win32).
 
 # Geiss Screensaver and Winamp plug-in
 
