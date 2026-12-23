@@ -332,6 +332,26 @@ func TestSubmoduleStatusHandler(t *testing.T) {
 }
 
 func TestUIAuditorHandler(t *testing.T) {
+	// Hermetic fixture: the handler walks its repo dir, and the live
+	// worktree holds ~10k files (walk time 7s-44s+), so point it at temp.
+	root := t.TempDir()
+	mkfile := func(dir, name string) {
+		t.Helper()
+		if err := os.MkdirAll(filepath.Join(root, dir), 0755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(filepath.Join(root, dir, name), []byte("x"), 0644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	mkfile("demo-sm", "main.go")
+	mkfile("demo-sm", "app.jsx")
+	mkfile("demo-sm/node_modules", "huge.js") // must be skipped
+
+	old := auditRepoPath
+	auditRepoPath = root
+	defer func() { auditRepoPath = old }()
+
 	req, err := http.NewRequest("GET", "/api/system/audit", nil)
 	if err != nil {
 		t.Fatal(err)
@@ -350,10 +370,18 @@ func TestUIAuditorHandler(t *testing.T) {
 	if err := json.NewDecoder(rr.Body).Decode(&resp); err != nil {
 		t.Fatal(err)
 	}
+	if len(resp) != 1 || resp[0].Submodule != "demo-sm" {
+		t.Fatalf("unexpected audit scope: %+v", resp)
+	}
+	if resp[0].BackendFiles != 1 || resp[0].FrontendFiles != 1 {
+		t.Errorf("unexpected audit counts (node_modules must be skipped): %+v", resp[0])
+	}
 }
 
 func TestTelemetryStandardizerHandler(t *testing.T) {
-	payload := TelemetryRequest{TargetDir: "."}
+	// NOTE: targets backend-go on purpose. "." would walk the whole
+	// workspace (incl. 10k-file aios) and inject stubs into live files.
+	payload := TelemetryRequest{TargetDir: "backend-go"}
 	b, _ := json.Marshal(payload)
 
 	req, err := http.NewRequest("POST", "/api/system/telemetry", bytes.NewBuffer(b))
@@ -377,6 +405,23 @@ func TestTelemetryStandardizerHandler(t *testing.T) {
 }
 
 func TestGlobalSearchAndReplaceHandler(t *testing.T) {
+	// Hermetic fixture: the handler walks every submodule, and the live
+	// worktree holds ~10k files, so point it at temp (with .gitmodules).
+	root := t.TempDir()
+	if err := os.MkdirAll(filepath.Join(root, "demo-sm"), 0755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(root, "demo-sm", "a.txt"), []byte("has test_string here"), 0644); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(root, ".gitmodules"), []byte("[submodule \"demo-sm\"]\n\tpath = demo-sm\n"), 0644); err != nil {
+		t.Fatal(err)
+	}
+
+	old := refactorRepoPath
+	refactorRepoPath = root
+	defer func() { refactorRepoPath = old }()
+
 	payload := SearchReplaceRequest{
 		SearchStr:  "test_string",
 		ReplaceStr: "new_string",
@@ -401,6 +446,9 @@ func TestGlobalSearchAndReplaceHandler(t *testing.T) {
 	var resp SearchReplaceReport
 	if err := json.NewDecoder(rr.Body).Decode(&resp); err != nil {
 		t.Fatal(err)
+	}
+	if resp.ModifiedFiles != 1 {
+		t.Errorf("expected 1 dry-run match in fixture, got %+v", resp)
 	}
 }
 

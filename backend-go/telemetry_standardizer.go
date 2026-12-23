@@ -99,7 +99,7 @@ func scanAndStandardize(targetDir string) []TelemetryReport {
 
 		if info.IsDir() {
 			name := info.Name()
-			if name == ".git" || name == "node_modules" || name == "venv" || name == "dist" {
+			if name == ".git" || name == "node_modules" || name == "venv" || name == ".venv" || name == "__pycache__" || name == "target" || name == "build" || name == "dist" || name == ".next" || name == "coverage" {
 				return filepath.SkipDir
 			}
 			return nil

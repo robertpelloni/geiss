@@ -101,3 +101,18 @@
 
 ## Steady-State Change 2026-12-22 (Muse Code — shell restored via escalated approval, 1.0.46 realized)
 *   **Real change:** `go vet` clean + `go test` ok; `dist/` rebuilt from src (drift closed); honesty copy + `backup.go` legacy-only comment; commit pending push. Detached HEAD = `origin/main` tip; submodule `-` = uninitialized worktree, gitlinks intact. Pre-existing corruption noted: tracked `backend-go/jules-backend.exe~` blob missing (`bb0758bc`), staged for removal.
+
+## Steady-State Note 2026-12-22 loop-29 (file-only, shell blocked, no version bump)
+- Verified: version wiring 1.0.46 (VERSION.md = package.json = vite define = App.jsx badge; dist bundle carried 1.0.46 pre-edit); subs Not Initialized per 2026-12-22 dashboard; 18/19 parity + fail-closed auth + honesty copy intact; prune GET scan-only confirmed.
+- Reported: secret scan bounded — 2 review locations (`chrome-extension/utils/analytics.ts`, `agents/software-agent-sdk/uv.lock`), no values copied; full sweep unknown without shell.
+- Unknown: rebuilt dist output, live POSTs, submodule worktree truth. Src holds 2 uncommitted copy fixes; push withheld (no passing checks).
+
+## Steady-State Change 2026-12-22 /loop 29m suite GREEN (Muse Code — 25/25 go test PASS 65.7s, push now)
+- Verified: `go vet` clean + full suite GREEN (EXIT 0). Root-cause fixes: auditor single-walk + skip dirs + node_modules out of scope; telemetry skips extended; telemetry/auditor/refactor tests hermetic via `auditRepoPath`/`refactorRepoPath` (telemetry `.` target was destructive to live files — fixed). Contracts unchanged.
+- Verified: dist drift CLOSED (`1.0.46` + `JULES_API_KEY` + `Go-First` in `index-C_WlRir6.js`); branches merged; submodule pointers to on-main HEADs; CDP refused, `:8080` withheld (occupant); FLEET_* untouched.
+- Reported: aios sensitive filenames (`codex-freellm.env`, `YOUR_KEY_HERE`, `.env.example`) for vault/rotation — values never read; aios 14784 staged deletions + 80 untracked owned by Robert.
+
+## Steady-State Change 2026-12-22 /loop 29m (Muse Code — shell works via escalated approval, checks green, dist rebuilt, commit pending)
+- Verified: `main == origin/main` (fetch clean, 0/0); local branches `chore/init-core-docs-*` + `jules-geiss-docs` already ancestors of main (nothing stranded); all 4 submodules on `main` (aios 1a6c2f7e9, bobmani 34032b3, borg cbd729ce7, fwber 08fd529bd) with Dirty worktrees — aios shows mass staged deletions under `..go_backup_old/` (reported, untouched, not mine to resolve); SUBMODULE_DASHBOARD.md regenerated 18:42 to main/Dirty (matches worktree truth).
+- Verified: `go vet` clean, `go build` ok; `bun install --frozen-lockfile` + `bun run build` rebuilt dist (new bundle `index-C_WlRir6.js` carries `JULES_API_KEY...` placeholder fix + `1.0.46`; old CQQcJuyE/Dm2CHhlK bundles removed); `go test` running to gate commit.
+- Reported: Edge CDP `:9222/json/list` refused (no Edge remote-debug this session, tabs untouched); `:8080/system/status` 404 (foreign occupant, untouched); POST QA + Muse.ai sweep + deploys withheld (no 2-model pass). FLEET_*.md relay files (24+) left untouched (not mine).

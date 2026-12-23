@@ -19,6 +19,11 @@ type SearchReplaceReport struct {
 	Files         []string `json:"files"`
 }
 
+// refactorRepoPath is ".." in production (repo root relative to backend-go).
+// Tests override it with a temp fixture (incl. a .gitmodules) so the suite
+// never walks the live 10k-file worktree.
+var refactorRepoPath = ".."
+
 func processFile(filePath, searchStr, replaceStr string) bool {
 	content, err := os.ReadFile(filePath)
 	if err != nil {
@@ -45,7 +50,7 @@ func searchAndReplaceInDir(directory, searchStr, replaceStr string, dryRun bool)
 
 		if info.IsDir() {
 			name := info.Name()
-			if name == ".git" || name == "node_modules" || name == "venv" || name == "dist" || name == "__pycache__" {
+			if name == ".git" || name == "node_modules" || name == "venv" || name == ".venv" || name == "__pycache__" || name == "target" || name == "build" || name == "dist" || name == ".next" || name == "coverage" {
 				return filepath.SkipDir
 			}
 			return nil
@@ -87,7 +92,7 @@ func globalSearchAndReplaceHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	repoPath := ".."
+	repoPath := refactorRepoPath
 
 	submodules, err := getDashboardSubmodules(repoPath)
 	if err != nil {

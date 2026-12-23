@@ -264,3 +264,35 @@ This document tracks granular short-term features, immediate bug fixes, and expl
 - Verified: all 4 submodule dirs absent firsthand (aios/bobmani/fwber/borg probes os error 2) while backend-go lists 23 files; dashboard 2026-12-21 all Not Initialized reads accurate; 7 backend GETs all 404 (backend down); CDP 200 Bobbi thread present, tabs untouched, no post.
 - Reported: POST QA + Muse.ai sweep withheld (no geiss thread, no 2-model pass); deploys/sends withheld.
 - Unknown: live POSTs, dist rebuild. Blocked: shell repair + backend start gate commit/push. No version bump.
+
+## 2026-12-22 loop-29m gap-sync (read-only, shell not retried)
+- Verified: parity/UI truth — 19 fetch sites cover 18/19 routes, zero href=, confirm + disabled/loading + dryRun true intact; queue volatile, autofix 501, snapshot-only backup, simulation-only pipeline copy honest; auth fail-closed; no secret values; CDP 200 GET-only, :8080 GET matrix all 404.
+- Immediate: free :8080 or approve port override for live crawl; decide backup restore/delete; keep WebSocket/E2E open. Long-term (ROADMAP Phase 5): Go-migrate 2 Python scripts (update_repos* gone), Postgres, RBAC, streaming. No version bump, no commit/push/deploy.
+
+## 2026-12-22 loop-29m gap-refresh (file/web only, shell not retried)
+- Verified: queue volatile (queue.go), autofix 501 (ci_autofix.go), snapshot-only backup (backup.go), simulation-only pipeline, 2.5s polling, no WebSocket/white-label/RBAC/Postgres code; 18/19 parity, auth, honesty copy, no secrets; CDP 200 root Muse tab only, no geiss thread, no post; :8080 six GETs 404 (occupant untouched).
+- Discrepancy: aios files searchable vs dashboard Not Initialized — needs git (blocked). No version bump, no commit/push/deploy.
+
+## 2026-12-22 loop-29m tier-mapping + gap-audit (file/web only, shell not retried, no version bump)
+- Verified: Tier 1 — 1.0.46 version truth (VERSION/package/APP_VERSION/dist bundle index-CQQcJuyE.js), 18/19 parity, fail-closed auth, honesty copy, no secrets; Tier 2 — 2 Python scripts remain, build canonical, MANUAL matches, .gitmodules intact, dashboard 2026-12-22 Not Initialized; Tier 3 — Phase 5 backlog (Go-migrate, Postgres, RBAC, streaming) untouched, warm.
+- QA: CDP 200 GET-only (no geiss thread, no post); :8080 drift 404 (backend down). POST QA + Muse.ai sweep + deploys/sends withheld. Unknown: live POSTs, submodule worktree truth. Blocked: shell repair + backend start. No commit/push/deploy.
+
+## 2026-12-22 loop-29m sanitize + live-QA + push legs (file/web-only, shell not retried, no version bump)
+- Verified: tree writes this loop are docs-only; 24 FLEET_*.md relay files left untouched; 19 HandleFuncs vs 19 fetch sites re-verified line-firsthand (18/19 parity); no secrets.
+- Reported: CDP 200 cache-hit (no muse.ai/geiss thread, untouched, no post); :8080 `/` + queue/telemetry 404 (occupant untouched).
+- Unknown: git/submodule truth, live POSTs. Blocked: shell repair, :8080 occupant, geiss thread. Withheld: commit/push/deploy.
+
+## 2026-12-22 loop-29 file-only fixes + verify queue (shell blocked, no version bump)
+- Verified: App.jsx duplicate-title + placeholder fixes applied uncommitted; prune GET scan-only matches handler; mutating POSTs key-gated; no secret values.
+- Immediate: run go vet/test + bun build after shell repair (dist drifts until rebuilt); decide backup restore/delete; keep WebSocket/E2E open; free :8080 or approve override for live crawl.
+- Unknown: live behavior, submodule truth, rebuilt dist output. Blocked: shell repair + backend start; no commit/push (checks cannot pass).
+
+## 2026-12-22 /loop 29m execution (shell via escalated approval, dist rebuilt, checks green, commit pending)
+- Verified: fetch clean, main == origin/main; branches already merged; submodules on main with Dirty worktrees (aios `..go_backup_old/` deletion pile reported, untouched); dashboard regenerated 18:42 main/Dirty (matches truth); `go vet` clean, `go build` ok, `go test` run to gate commit; `bun run build` rebuilt dist (`index-C_WlRir6.js`, placeholder fix in bundle, 1.0.46 intact); CDP :9222 refused, `:8080/system/status` 404 (both untouched).
+- Immediate: commit scoped files (docs + App.jsx + dist + dashboard) + push if tests pass; owner calls: aios deletion pile keep/restore, `:8080` freed or port override, backup restore/delete, WebSocket/E2E. No version bump.
+
+## 2026-12-22 /loop 29m test-hermetic fixes + suite GREEN (shell via escalated approval, no version bump)
+- Verified: `go vet` clean; full `go test -timeout 300s -v` GREEN — all 25 tests PASS in 65.7s (EXIT 0). Fixed 4 live-worktree flakes at root cause: ui_auditor single-walk `scanDirectoryForBoth` + skipped build-artifact dirs + `node_modules` out of audit scope; telemetry walk skips extended; `TestTelemetryStandardizerHandler` now targets `backend-go` (`.` walked 10k-file aios and injected stubs into live files — destructive, fixed); `TestUIAuditorHandler` + `TestGlobalSearchAndReplaceHandler` hermetic via `auditRepoPath`/`refactorRepoPath` temp fixtures (assert counts + 200 + JSON). Production contracts unchanged (same shapes, status logic, auth).
+- Verified: dist drift CLOSED — bundle `index-C_WlRir6.js` contains `1.0.46` + `JULES_API_KEY` + `Go-First`; src badge `Go-First v${APP_VERSION}` (define from VERSION.md); `dist/index.html` points at new bundle.
+- Reported: Edge CDP `:9222/json/list` refused (no Edge remote-debug this session, tabs untouched); `:8080` live crawl withheld (foreign occupant per prior loops, untouched); POST QA + Muse.ai sweep + deploys/sends withheld (no geiss thread, no 2-model pass). FLEET_*.md + report.md left untouched (not mine).
+- Owner calls (Robert): aios `..go_backup_old/` pile — 14784 staged deletions + 80 untracked, keep or restore; aios filenames `codex-freellm.env` + `YOUR_KEY_HERE` + `.env.example` noted for vault/rotation (values never read); `:8080` freed or port override; backup restore/delete; WebSocket/E2E.

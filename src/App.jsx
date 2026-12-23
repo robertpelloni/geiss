@@ -345,7 +345,7 @@ function App() {
               type="password"
               value={apiKey}
               onChange={e => setApiKey(e.target.value)}
-              placeholder="API Key..."
+              placeholder="JULES_API_KEY..."
               className="w-28 text-xs bg-slate-900 border border-slate-700 px-2 py-1 rounded text-slate-200 focus:outline-none focus:border-blue-500 focus:w-44 transition-all"
               title="Enter JULES_API_KEY to unlock destructive actions (Auto-Fix, Dashboard Regen, UI Audit)"
             />
@@ -820,7 +820,6 @@ function App() {
                   onClick={fetchLogs}
                   title="Reloads recent git commit history (not live application logs)."
                   className="bg-purple-600/20 hover:bg-purple-600 text-purple-300 hover:text-white border border-purple-500/30 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors"
-                  title="Reloads recent commit history from the backend"
                 >
                   Refresh Logs
                 </button>

@@ -202,3 +202,33 @@ Verified: VERSION.md + package.json 1.0.46; `src/App.jsx:310` Go-First v1.0.46; 
 
 ## 2026-12-22 loop-29m submodule-truth (read-only, shell blocked)
 - Verified: all 4 submodule dirs absent firsthand (aios/bobmani/fwber/borg os error 2) while backend-go lists 23 files; dashboard Not Initialized accurate; 18/19 parity, auth, honesty copy intact; CDP 200 Bobbi thread, no post. Blocked: shell repair + backend start gate commit/push/deploy. No version bump.
+
+## 2026-12-22 loop-29m gap-extraction (read-only, shell not retried)
+- Verified: 19 HandleFuncs (main.go:14-34) vs 19 fetch call sites in src/App.jsx covering 18/19 unique routes (only /api/system/server/shutdown legacy-only); zero href=, confirm-gated shutdown, dryRun defaults true, disabled/loading states present; VERSION.md 1.0.46 = package.json 1.0.46 = APP_VERSION define via vite.config.js; auth fail-closed + authMutatingOnly intact; CDP :9222/json/list 200 (Chat — Bobbi, tabs untouched, no post, no geiss thread); :8080 / + /system/status + /api/queue/telemetry + /api/system/logs + /api/system/drift all 404 via web_fetch (backend down / foreign occupant).
+- Gaps vs VISION/Phase 5: 3 Python scripts remain (update_repos_v5.py, deployment_pipeline.py, system_test_runner.py); queue volatile in-memory; autofix honest 501; backup snapshot-only no restore/delete; pipeline deploy simulation-only except local dry-run; drift bounded scan; polling 2.5s (no WebSocket/SSE); no white-label/theme code; submodules Not Initialized; no RBAC/Postgres/streaming. No version bump, no commit/push/deploy.
+
+## 2026-12-22 loop-29m gap-refresh (file/web only, shell not retried)
+- Verified: queue.go volatile + 5s auto-complete; ci_autofix.go honest 501; backup.go legacy-DB-only vs live snapshot; pipeline simulation-only (App.jsx honest copy); App.jsx polling 2.5s; zero hits for WebSocket/EventSource/white-label/tenant/RBAC/Postgres in backend-go + src/App.jsx; no secret values; 18/19 parity + fail-closed auth intact; CDP 200 Muse root tab only (no geiss/8080/3006/localhost in dump, untouched, no post); :8080 six GETs 404 (occupant untouched).
+- Correction: update_repos* zero hits — remainder is 2 scripts (deployment_pipeline.py, system_test_runner.py), not 3. Discrepancy: aios files searchable but dashboard Not Initialized — needs git, blocked. No version bump, no commit/push/deploy.
+
+## 2026-12-22 loop-29m tier-mapping + gap-audit (file/web only, shell not retried, no version bump)
+- Tier 1 (core): backend-go 19 HandleFuncs (main.go:14-34) + `/` static serves ../dist on :8080; src/App.jsx SPA single-page, 18/19 fetch parity (server/shutdown legacy-only), APP_VERSION define from VERSION.md = 1.0.46, dist bundle index-CQQcJuyE.js carries 1.0.46 (drift CLOSED); auth fail-closed + authMutatingOnly; queue volatile (queue.go:18-19, 5s loop); honest copy intact (pipeline simulation-only, snapshots no-restore, autofix 501).
+- Tier 2 (supporting): scripts/deployment_pipeline.py + system_test_runner.py remain (Go-migration gap); scripts/build.ps1 canonical; MANUAL card table matches routes; .gitmodules 4 subs intact; SUBMODULE_DASHBOARD.md 2026-12-22 all Not Initialized.
+- Tier 3 (long-horizon, warm): submodules Not Initialized; Phase 5 open — Go-migrate 2 scripts, Postgres, RBAC, real-time streaming (App.jsx:119-126 polls 2.5s, no sockets); WebSocket/E2E backlog open.
+- QA: CDP :9222 200 GET-only (no Muse.ai/geiss thread, tabs untouched, no post, critique withheld); :8080 `/api/system/drift` 404 (backend down, untouched). POST QA + deploys/sends withheld (no passing checks, no 2-model pass). No commit/push/deploy.
+
+## 2026-12-22 loop-29 parity fixes + gap extraction (file-only, shell not retried, no version bump)
+- Verified: Refresh Logs duplicate title prop removed, honest git-log copy kept; API key placeholder now JULES_API_KEY; prune GET scan-only confirmed (`prune_submodules.go:99-108`, GET-open via `authMutatingOnly`); 18/19 parity, fail-closed auth, honesty copy, no secret values; version truth 1.0.46 (VERSION/package/APP_VERSION).
+- Reported: src edits leave dist rebuild pending (shell blocked); POST QA + Muse.ai sweep + deploys/sends withheld.
+- Unknown: live POSTs, submodule worktree truth, rebuilt dist output.
+- Gaps (Phase 5): Go-migrate 2 scripts, Postgres, RBAC, streaming; WebSocket/E2E; backup restore/delete owner decision; no white-label code; subs Not Initialized.
+
+## 2026-12-22 /loop 29m execution (shell via escalated approval, dist rebuilt, commit pending)
+- Tier 1: 1.0.46 truth holds (VERSION/package/APP_VERSION/dist); 18/19 parity, fail-closed auth, honesty copy; `go vet`/`go build` green, `go test` gating commit; dist rebuilt (`index-C_WlRir6.js`).
+- Tier 2: canonical build ran (`bun install --frozen-lockfile` + `bun run build`); MANUAL matches routes; dashboard now main/Dirty (truthful).
+- Tier 3: submodules on main, Dirty worktrees warm; Phase 5 + WebSocket/E2E open. QA legs: CDP refused, `:8080` 404 (untouched); POST QA + Muse.ai sweep + deploys withheld. No version bump.
+
+## 2026-12-22 /loop 29m suite GREEN (shell via escalated approval, no version bump)
+- Tier 1: `go vet` clean + all 25 `go test` PASS (65.7s) — 4 live-worktree flakes fixed at root cause (single-walk auditor, extended skip dirs, hermetic auditor/refactor tests via repo-path seams, telemetry test off destructive `.` target). 18/19 parity, fail-closed auth, honesty copy, no secret values; dist drift CLOSED (bundle carries 1.0.46 + JULES_API_KEY + Go-First).
+- Tier 2: dashboard main/Dirty truthful; MANUAL ↔ routes intact; 2 Python scripts remain (Go-migration gap).
+- Tier 3: Phase 5 + WebSocket/E2E open, warm. QA: CDP refused, `:8080` withheld (occupant); POST QA + Muse.ai sweep + deploys withheld (no 2-model pass). Commit + push now (checks green).
